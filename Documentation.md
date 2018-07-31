@@ -20,7 +20,7 @@ git clone git@github.com:Kozea/back-me-up.git
 # Configuration
 
 All configuration files are in bash.
-The commands used in the scripts are stored in *shared.sh* and can be override in the configuration file.
+The commands used in the scripts are stored in `shared.sh` and can be overridden in the configuration file.
 
 ## make-backup.sh
 
@@ -50,7 +50,7 @@ The prune option wanted for borg. Here two days of backup are kept.
 PRUNE_OPT="--keep-within=2d"
 ```
 
-It is possible to define function to apply before and/or after the backup are created. If not specified, nothing particular is done.
+It is possible to define a function called before or after the backup are created. If not specified, nothing particular is done.
 ```bash
 function before_backup {
     # some stuff to perform before backup starts
@@ -63,7 +63,7 @@ function after_backup {
 }
 ```
 
-The files and repositories to save are listed in an array like this one.
+The files and repositories to save are listed in the `FILES` array.
 ```bash
 typeset -A FILES
 FILES=(
@@ -73,9 +73,7 @@ FILES=(
 )
 ```
 
-SQLite databases can be listed in the FILES section. But if the databases are used during the copy of the file, it will be corrupted.
-While listing the SQLite databases here, they are saved using the *.dump* function of SQLite. The output is an SQL file.
-The SQLite databases to save are listed in an array like this one. The key is the name of the output file, and it will be store at the root of the Borg repository.
+SQLite databases should not be listed in the `FILES` array, as they may be corrupted if used while copied. They should be listed in the `SQLITEDB` array instead, where they are saved using the `.dump` function of SQLite. The key is the name of the plain SQL output file that will be stored at the root of the Borg repository.
 ```bash
 typeset -A SQLITEDB
 SQLITEDB=(
@@ -83,7 +81,7 @@ SQLITEDB=(
 )
 ```
 
-The PostgreSQL databases to save are stored in an array like this one. As the SQLite databases, the key is the name of the output file, and it will be store at the root of the Borg repository.
+The PostgreSQL databases to save are stored in the `POSTGRESDB` array. As the SQLite databases, the key is the name of the output file that will be stored at the root of the Borg repository.
 The value is the parameters given to the *pg_restore* command.
 ```bash
 typeset -A POSTGRESDB
@@ -107,7 +105,7 @@ POSTGRESDB=(
 
 For example:
 
-The rclone repositories are listed in an array like this one.
+The rclone repositories are listed in the `RCLONE_REPOS` array.
 [Documentation of rclone configuration](https://rclone.org/docs/)
 ```bash
 typeset -A RCLONE_REPOS
@@ -133,7 +131,7 @@ function sync {
 }
 ```
 
-It is possible to define function to apply after the backup are synced If not specified, nothing particular is done.
+It is possible to define function to apply after the backup are synced. If not specified, nothing particular is done.
 ```bash
 function after_sync {
     # some stuff to perform when sync is done
@@ -153,7 +151,7 @@ function after_sync {
 
 For example:
 
-It is possible to define function to apply before and/or after the backup are extracted. If not specified, nothing particular is done.
+It is possible to define a function called before or after the backups are extracted. If not specified, nothing particular is done.
 ```bash
 function before_extract {
     # some stuff to perform before extract starts
@@ -166,11 +164,11 @@ function after_extract {
 }
 ```
 
-The *target_name* parameter correspond to the prefix of the variables using during the extraction part.
+The `target_name` parameter corresponds to the prefix of the variables used during the extraction part.
 
 For example:
 
-Passphrases correspond to the BORG_PASSPHRASE of the Borg repository. If no passphrase has been used during the creation of the back-up, there is no need to specied a passphrase here.
+Passphrases correspond to the `BORG_PASSPHRASE` of the Borg repository. If no passphrase has been used during the creation of the backup, there is no need to specied a passphrase here.
 ```bash
 TARGET1_PASSPHRASE="superpassphrase"
 TARGET2_PASSPHRASE="superpassphrase"
@@ -182,12 +180,12 @@ Path to the Borg repository.
 TARGET1_ARCHIVES_LOCATION="/path/where/backup/are/stored"
 ```
 
-Path to the target repository where the back-ups are extracted.
+Path to the target repository where the backups are extracted.
 ```bash
 TARGET1_EXTRACT_PATH="/path/where/backup/are/extracted"
 ```
 
-The back-up to extract are store in an array like this one.
+The backups to extract are store in an array like this one.
 ```bash
 typeset -A TARGET1_ARCHIVES_TO_EXTRACT
 TARGET1_ARCHIVES_TO_EXTRACT=(
@@ -196,7 +194,7 @@ TARGET1_ARCHIVES_TO_EXTRACT=(
 )
 ```
 
-The instructions in order to restore things from the extracted back-up have to be defined in a function. This is optional.
+The instructions used to restore things from the extracted backup have to be defined in a function. This is optional.
 ```bash
 function TARGET1_restore {
     # some stuff to restore database
