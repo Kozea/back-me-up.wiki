@@ -1,4 +1,4 @@
-Back-me-up eases Borg backups management by creating, syncing and extracting files and database (SQLite and PostgreSQL) backups.
+Back-me-up eases Borg backups management by creating, syncing and extracting files and database (SQLite and PostgreSQL) backups. Each action has a dedicated script.
 
 # Installation
 
