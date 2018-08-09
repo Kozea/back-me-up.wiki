@@ -1,4 +1,4 @@
-Create, sync and extract Borg backup of files and databases (SQLite and PostgreSQL).
+Back-me-up eases Borg backups management by creating, syncing and extracting files and database (SQLite and PostgreSQL) backups.
 
 # Installation
 
@@ -50,7 +50,7 @@ The prune option wanted for borg. Here two days of backup are kept.
 PRUNE_OPT="--keep-within=2d"
 ```
 
-It is possible to define a function called before or after the backup are created. If not specified, nothing particular is done.
+It is possible to define a function called before or after the backup creation. If not specified, nothing particular is done.
 ```bash
 function before_backup {
     # some stuff to perform before backup starts
@@ -151,7 +151,7 @@ function after_sync {
 
 For example:
 
-It is possible to define a function called before or after the backups are extracted. If not specified, nothing particular is done.
+It is possible to define a function called before or after the backups extraction. If not specified, nothing particular is done.
 ```bash
 function before_extract {
     # some stuff to perform before extract starts
