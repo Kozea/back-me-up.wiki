@@ -73,11 +73,11 @@ FILES=(
 )
 ```
 
-SQLite databases should not be listed in the `FILES` array, as they may be corrupted if used while copied. They should be listed in the `SQLITEDB` array instead, where they are saved using the `.dump` function of SQLite. The key is the name of the plain SQL output file that will be stored at the root of the Borg repository.
+SQLite databases should not be listed in the `FILES` array, as they may be corrupted if used while copied. They should be listed in the `SQLITEDB` array instead, where they are saved using the `.backup` function of SQLite. The key is the name of the database output file that will be stored at the root of the Borg repository.
 ```bash
 typeset -A SQLITEDB
 SQLITEDB=(
-    [save_file.sql]="db.sqlite"
+    [save_file.sqlite]="db.sqlite"
 )
 ```
 
